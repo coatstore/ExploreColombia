@@ -1,0 +1,613 @@
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f5ec;
+    color: #173d27;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:root {
+    --verde: #16452b;
+    --verde-claro: #28613b;
+    --crema: #f7f5ec;
+    --amarillo: #f2c230;
+    --blanco: #ffffff;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 82px;
+    width: 100%;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--crema);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--verde);
+}
+
+.logo-icon {
+    font-size: 32px;
+}
+
+.logo strong {
+    font-weight: 800;
+}
+
+.menu {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.menu a {
+    color: #333;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: var(--verde-claro);
+    font-weight: bold;
+}
+
+.btn-nav {
+    background-color: var(--verde);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-nav:hover {
+    background-color: #28613b;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: var(--verde);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 520px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    color: white;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 30, 17, 0.85),
+            rgba(7, 30, 17, 0.45),
+            rgba(7, 30, 17, 0.05)
+        ),
+        linear-gradient(135deg, #1c4931, #72966b, #b4c9a0);
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    color: #f4d65e;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 82px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.hero h1 span {
+    color: var(--amarillo);
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #f0f0f0;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--verde-claro);
+    color: white;
+    padding: 16px 26px;
+    border-radius: 35px;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #367449;
+    transform: translateY(-3px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    background: rgba(247, 245, 236, 0.95);
+    color: var(--verde);
+    font-size: 14px;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+.section {
+    padding: 75px 7%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #a46b32;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0;
+    color: var(--verde);
+}
+
+.section-header p {
+    color: #666;
+    margin-top: 8px;
+}
+
+.btn-outline {
+    border: 1px solid var(--verde);
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: var(--verde);
+    color: white;
+}
+
+/* =========================
+   TARJETAS DESTINOS
+========================= */
+
+.destinos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.destination-card {
+    height: 340px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: end;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+}
+
+/* Fondos provisionales de los destinos */
+
+.cartagena {
+    background: linear-gradient(145deg, #f0a66c, #873d2c 60%, #392b22);
+}
+
+.cafetero {
+    background: linear-gradient(145deg, #a6c58a, #38633a 60%, #183b27);
+}
+
+.medellin {
+    background: linear-gradient(145deg, #9cc7dc, #527c9e 60%, #273c53);
+}
+
+.amazonas {
+    background: linear-gradient(145deg, #d7a45e, #4b7040 60%, #1b3826);
+}
+
+.destination-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.05) 75%
+    );
+}
+
+.card-location {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    background: rgba(20, 40, 26, 0.75);
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    padding: 22px;
+    width: 100%;
+}
+
+.card-category {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #f2d16a;
+}
+
+.card-content h3 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.card-content p {
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 230px;
+    color: #f0f0f0;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background-color: white;
+    color: var(--verde);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.card-arrow:hover {
+    background-color: var(--amarillo);
+}
+
+/* =========================
+   REGIONES
+========================= */
+
+.regions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    background-color: var(--verde);
+    color: white;
+    border-radius: 25px;
+    margin: 0 4%;
+}
+
+.regions h2 {
+    color: white;
+}
+
+.regions-info p {
+    line-height: 1.7;
+    max-width: 450px;
+    color: #e1e8dc;
+    margin: 20px 0;
+}
+
+.btn-light {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 30px;
+    background-color: var(--crema);
+    color: var(--verde);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.regions-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-content: center;
+}
+
+.region-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.region-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.caribe { background-color: #f4c32d; }
+.andina { background-color: #58a86b; }
+.pacifica { background-color: #3eafd1; }
+.amazonica { background-color: #89bd45; }
+.orinoquia { background-color: #e88d37; }
+.insular { background-color: #b47ae0; }
+
+/* =========================
+   CULTURA
+========================= */
+
+.culture {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.culture-text p,
+.about p {
+    line-height: 1.8;
+    color: #666;
+    max-width: 550px;
+    margin-top: 18px;
+}
+
+.culture-stat {
+    background: #eae2c9;
+    padding: 40px;
+    border-radius: 25px;
+}
+
+.stat-icon {
+    font-size: 40px;
+    color: #d49a1d;
+}
+
+.culture-stat h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.culture-stat p {
+    color: #5f6354;
+    line-height: 1.6;
+}
+
+/* =========================
+   SOBRE COLOMBIA
+========================= */
+
+.about {
+    background: #e9e3d3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.about p {
+    max-width: 600px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background-color: #103b23;
+    color: white;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    color: white;
+    font-size: 20px;
+}
+
+.footer p {
+    color: #e4e7dc;
+}
+
+.footer span {
+    color: #aebcae;
+    font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .destinos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .regions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .btn-nav {
+        display: none;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--crema);
+        flex-direction: column;
+        padding: 25px;
+        z-index: 10;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    .menu.show {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 55px 6%;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-bottom {
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .destinos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-card {
+        height: 300px;
+    }
+
+    .regions {
+        margin: 0 3%;
+        padding: 35px 6%;
+    }
+
+    .regions-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .culture {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
